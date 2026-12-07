@@ -18,8 +18,25 @@ const RecipeSlider = ({ title, fetchUrl }) => {
     slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 2000,
-    cssEase: "linear",
+    autoplaySpeed: 2200,
+    cssEase: "ease-in-out",
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: true,
+        },
+      },
+    ],
   };
 
   if (loading)
@@ -31,16 +48,16 @@ const RecipeSlider = ({ title, fetchUrl }) => {
     );
   return (
     <>
-      <section className="mt-2 mx-auto">
-        <h2 className="text-3xl font-extrabold text-gray-100 mb-6 tracking-tight border-1-4 border-yellow-400 pl-4 flex items-center">
-          <Clock className="w-6 h-6 mr-3 text-blue-500" />
+      <section className="mt-2 mb-8 sm:mb-10 mx-auto">
+        <h2 className="text-xl sm:text-3xl font-extrabold text-gray-100 mb-4 sm:mb-6 tracking-tight border-l-4 border-yellow-400 pl-3 sm:pl-4 flex items-center">
+          <Clock className="w-5 h-5 sm:w-6 sm:h-6 mr-2.5 sm:mr-3 text-blue-500 shrink-0" />
           {title}
         </h2>
 
-        <div style={{ width: "90%", margin: "auto", padding: "10px" }}>
+        <div className="w-full sm:w-[92%] mx-auto px-3 sm:px-2">
           <Slider {...settings}>
             {meals.map((meal) => (
-              <div key={meal.idMeal} className="px-10 flex justify-center">
+              <div key={meal.idMeal} className="px-2 sm:px-4 md:px-6">
                 <RecipeCard meal={meal} />
               </div>
             ))}

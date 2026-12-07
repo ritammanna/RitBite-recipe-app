@@ -3,7 +3,31 @@
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
 
-body{
-  background-color: black;
+html,
+body {
+  background-color: #030712;
   color: white;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Hide horizontal scrollbar in cuisine bar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Prevent slick-slider arrows from overflowing mobile screens */
+@media (max-width: 640px) {
+  .slick-prev {
+    left: -6px !important;
+    z-index: 10;
+  }
+  .slick-next {
+    right: -6px !important;
+    z-index: 10;
+  }
 }
