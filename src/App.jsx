@@ -67,7 +67,11 @@ const App = () => {
     <>
       <Router>
         <div className="min-h-screen bg-gray-950 font-sans text-gray-100 overflow-x-hidden">
-          <Navbar handleSearch={handleSearch} />
+          <Navbar
+            handleSearch={handleSearch}
+            filterByCategory={filterByCategory}
+            filterByArea={filterByArea}
+          />
           <CuisineBar filterByArea={filterByArea} />
           <Routes>
             <Route path="/" element={<HomeView filterByCategory={filterByCategory} />} />
