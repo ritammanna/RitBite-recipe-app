@@ -19,7 +19,7 @@ const Cuisine = ({ filterByArea }) => {
 
   return (
     <>
-      <div className="bg-gray-900/80 border-b border-y-gray-800 shadow-inner shadow-black/20">
+      <div className="hidden sm:block bg-gray-900/80 border-b border-y-gray-800 shadow-inner shadow-black/20">
         <div className="max-w-8xl mx-auto px-3 sm:px-4 lg:px-8 overflow-x-auto scrollbar-hide">
           <div className="flex space-x-2.5 sm:space-x-4 py-2.5 sm:py-3 items-center">
             <div className="flex items-center text-sm sm:text-lg font-bold text-yellow-400 pr-2 sm:pr-3 whitespace-nowrap shrink-0">

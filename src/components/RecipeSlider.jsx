@@ -54,10 +54,20 @@ const RecipeSlider = ({ title, fetchUrl }) => {
           {title}
         </h2>
 
-        <div className="w-full sm:w-[92%] mx-auto px-3 sm:px-2">
+        {/* Mobile Horizontal Snap-Scroll Cards */}
+        <div className="sm:hidden flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-hide">
+          {meals.map((meal) => (
+            <div key={meal.idMeal} className="w-[74vw] max-w-[270px] shrink-0 snap-center">
+              <RecipeCard meal={meal} />
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop Slick Slider */}
+        <div className="hidden sm:block w-[92%] mx-auto px-2">
           <Slider {...settings}>
             {meals.map((meal) => (
-              <div key={meal.idMeal} className="px-2 sm:px-4 md:px-6">
+              <div key={meal.idMeal} className="px-4 md:px-6">
                 <RecipeCard meal={meal} />
               </div>
             ))}

@@ -10,18 +10,21 @@ const MOBILE_CATEGORIES = [
   "Vegetarian",
   "Breakfast",
   "Pasta",
+  "Goat",
+  "Pork",
   "Lamb",
 ];
 
 const MOBILE_CUISINES = [
-  "Indian",
-  "Italian",
-  "Chinese",
-  "Mexican",
   "American",
   "British",
-  "Thai",
   "Canadian",
+  "Chinese",
+  "Indian",
+  "Italian",
+  "Mexican",
+  "Russian",
+  "Thai",
 ];
 
 const Navbar = ({ handleSearch, filterByCategory, filterByArea }) => {
@@ -73,9 +76,10 @@ const Navbar = ({ handleSearch, filterByCategory, filterByArea }) => {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
-                className="sm:hidden inline-flex items-center justify-center p-2 rounded-xl bg-gray-900 border border-gray-700 text-blue-400 hover:text-white hover:border-blue-500 transition"
+                className="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-700 text-blue-400 hover:text-white hover:border-blue-500 text-xs font-semibold transition"
               >
-                {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                <span>{menuOpen ? "Close" : "Menu"}</span>
               </button>
             </div>
 
@@ -115,25 +119,6 @@ const Navbar = ({ handleSearch, filterByCategory, filterByArea }) => {
 
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-400 mb-2">
-                <Utensils className="w-3.5 h-3.5" />
-                <span>Categories</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {MOBILE_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => handleCategoryClick(cat)}
-                    className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-medium text-gray-200 hover:bg-blue-600 hover:border-blue-500 hover:text-white transition"
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-400 mb-2">
                 <Globe className="w-3.5 h-3.5" />
                 <span>Global Cuisines</span>
               </div>
@@ -146,6 +131,25 @@ const Navbar = ({ handleSearch, filterByCategory, filterByArea }) => {
                     className="px-3 py-1.5 rounded-full bg-gray-800 border border-gray-700 text-xs font-medium text-gray-200 hover:bg-blue-600 hover:border-blue-500 hover:text-white transition"
                   >
                     {area}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-400 mb-2">
+                <Utensils className="w-3.5 h-3.5" />
+                <span>Categories</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {MOBILE_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => handleCategoryClick(cat)}
+                    className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-xs font-medium text-gray-200 hover:bg-blue-600 hover:border-blue-500 hover:text-white transition"
+                  >
+                    {cat}
                   </button>
                 ))}
               </div>

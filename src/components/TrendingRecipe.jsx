@@ -65,22 +65,45 @@ const TrendingSlider = ({ title, fetchUrl }) => {
           {title}
         </h2>
 
-        <div className="w-full mx-auto">
+        {/* Mobile Compact Horizontal Snap-Scroll Cards */}
+        <div className="sm:hidden flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-hide">
+          {meals.map((meal) => (
+            <Link
+              key={meal.idMeal}
+              to={`/recipe/${meal.idMeal}/`}
+              className="w-[155px] shrink-0 snap-start bg-gray-900 rounded-xl shadow-lg shadow-black/50 overflow-hidden border border-gray-800 hover:border-blue-500/70 transition"
+            >
+              <img
+                src={meal?.strMealThumb}
+                alt={meal?.strMeal || "Recipe"}
+                className="w-full h-28 object-cover border-b border-yellow-400/50"
+              />
+              <div className="p-2.5">
+                <p className="text-xs font-semibold text-gray-100 line-clamp-2 leading-snug text-center">
+                  {meal?.strMeal}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop Slick Slider */}
+        <div className="hidden sm:block w-full mx-auto">
           <Slider {...settings}>
             {meals.map((meal) => (
-              <div key={meal.idMeal} className="px-2 sm:px-3 md:px-4">
+              <div key={meal.idMeal} className="px-3 md:px-4">
                 <Link to={`/recipe/${meal.idMeal}/`}>
                 <div className="relative bg-gray-900 rounded-xl shadow-xl shadow-black/50 overflow-hidden group transform transition duration-500 cursor-pointer border border-gray-800 hover:shadow-blue-600/50 mb-4">
                   {/* Hover glow */}
                   <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-blue-500/80 transition duration-500"></div>
 
-                  <div className="flex flex-col justify-center items-center p-3 sm:p-4">
+                  <div className="flex flex-col justify-center items-center p-4">
                     <img
                       src={meal?.strMealThumb}
                       alt={meal?.strMeal || "Recipe"}
-                      className="h-28 w-28 sm:h-[120px] sm:w-[120px] object-cover rounded-xl border border-yellow-400 transition duration-500 group-hover:scale-105"
+                      className="h-[120px] w-[120px] object-cover rounded-xl border border-yellow-400 transition duration-500 group-hover:scale-105"
                     />
-                    <p className="mt-2 text-xs sm:text-sm font-semibold text-gray-200 text-center line-clamp-1">
+                    <p className="mt-2 text-sm font-semibold text-gray-200 text-center line-clamp-1">
                       {meal?.strMeal}
                     </p>
                   </div>
